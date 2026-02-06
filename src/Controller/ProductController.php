@@ -54,15 +54,7 @@ final class ProductController extends AbstractController
 
         $this->repo->save($product);
 
-        return $this->json([
-            'message' => 'Product created successfully',
-            'product' => [
-                'id' => $product->getId(),
-                'name' => $product->getName(),
-                'price' => $product->getPrice(),
-                'stock' => $product->getStock()
-            ]
-        ]);
+        return $this->json($product);
     }
 
     #[Route('/{id}', name: 'app_product_update', methods: ['PUT'])]
@@ -92,13 +84,8 @@ final class ProductController extends AbstractController
             return $this->json(['message' => "Product with id $id not found."
             ], 404);
         }
-        $IsSuccessful = $this->repo->delete($existing_product);
+        $this->repo->delete($existing_product);
 
-        if (!$IsSuccessful) {
-            return $this->json(['message' => "Failed to delete product with id $id."
-            ], 500);
-        }
-        
         return $this->json([
             'message' => "Product with id $id has been deleted."
         ]);

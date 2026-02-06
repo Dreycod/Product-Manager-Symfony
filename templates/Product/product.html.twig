@@ -660,12 +660,12 @@
             <div class="product-details">
                 <div class="detail-row">
                     <span class="detail-label">Price</span>
-                    <span class="detail-value">$${product.price}</span>
+                    <span class="detail-value">$${product.price.toLocaleString()}</span>
                 </div>
                 <div class="detail-row">
                     <span class="detail-label">Stock</span>
                     <span class="detail-value">
-                        ${product.stock}
+                        ${product.stock.toLocaleString()}
                         <span class="stock-indicator ${stockClass}">${stockLevel}</span>
                     </span>
                 </div>
@@ -742,7 +742,7 @@
         event.preventDefault();
 
         const submitBtn = document.getElementById('submitBtn');
-        submitBtn.classList.add('loading');
+        submitBtn.disabled = true;
 
         const id = document.getElementById('productId').value;
         const data = {
@@ -761,7 +761,7 @@
         } catch (error) {
             console.error('Error:', error);
         } finally {
-            submitBtn.classList.remove('loading');
+            submitBtn.disabled = false;
         }
     }
 
@@ -821,7 +821,7 @@
         if (!deleteProductId) return;
 
         const confirmBtn = document.getElementById('confirmDeleteBtn');
-        confirmBtn.classList.add('loading');
+        confirmBtn.disabled = true;
 
         try {
             const response = await fetch(`/api/product/${deleteProductId}`, {
@@ -838,7 +838,7 @@
         } catch (error) {
             showToast('Failed to delete product. Please try again.', 'error');
         } finally {
-            confirmBtn.classList.remove('loading');
+            confirmBtn.disabled = false;
         }
     }
 

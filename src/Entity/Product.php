@@ -6,7 +6,7 @@ use App\Repository\ProductRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
-class Product implements EntityInterface
+class Product implements EntityInterface, \JsonSerializable
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -66,5 +66,15 @@ class Product implements EntityInterface
         $this->Price = $Price;
 
         return $this;
+    }
+
+    public function jsonSerialize(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->Name,
+            'price' => $this->Price,
+            'stock' => $this->Stock,
+        ];
     }
 }
